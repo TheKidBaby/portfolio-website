@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>name — projects</title> <!-- TODO: replace -->
+  <meta name="description" content="tools, labs and hardware experiments."> <!-- TODO: replace -->
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060606">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e2231a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/Px437_IBM_VGA_9x16.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="3">
+  <div id="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="topbar">
+    <div class="in">
+      <a class="logo" href="index.html">name<span class="dot">.</span></a> <!-- TODO: replace name -->
+      <nav aria-label="main">
+        <ul>
+          <li><a href="index.html">home</a></li>
+          <li><a href="about.html">about</a></li>
+          <li><a href="projects.html" aria-current="page">projects</a></li>
+          <li><a href="writeups.html">writeups</a></li>
+          <li><a href="contact.html">contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="sr">projects</h1>
+
+    <div class="grid">
+      <article class="panel project" aria-labelledby="p1">
+        <h2 class="rule">[ 01 ]</h2>
+        <h3 id="p1"><span class="mk">■</span> portscout</h3> <!-- TODO: replace -->
+        <p>async syn scanner written in c, built to understand what nmap does under the hood.</p> <!-- TODO: replace -->
+        <p class="tags">[c][linux][networking]</p> <!-- TODO: replace -->
+        <p class="links"><a class="btn" href="#">[ src » ]</a><a class="btn" href="#">[ writeup » ]</a></p> <!-- TODO: replace -->
+      </article>
+
+      <article class="panel project" aria-labelledby="p2">
+        <h2 class="rule">[ 02 ]</h2>
+        <h3 id="p2"><span class="mk">■</span> adlab</h3> <!-- TODO: replace -->
+        <p>vagrant and ansible active directory range with deliberately broken gpos, for red team practice.</p> <!-- TODO: replace -->
+        <p class="tags">[ansible][windows][red-team]</p> <!-- TODO: replace -->
+        <p class="links"><a class="btn" href="#">[ src » ]</a><a class="btn" href="#">[ writeup » ]</a></p> <!-- TODO: replace -->
+      </article>
+
+      <article class="panel project" aria-labelledby="p3">
+        <h2 class="rule">[ 03 ]</h2>
+        <h3 id="p3"><span class="mk">■</span> t480-flash</h3> <!-- TODO: replace -->
+        <p>notes and scripts for dumping and reflashing the t480 bios chip with a ch341a clip.</p> <!-- TODO: replace -->
+        <p class="tags">[hardware][spi][firmware]</p> <!-- TODO: replace -->
+        <p class="links"><a class="btn" href="#">[ src » ]</a><a class="btn" href="#">[ writeup » ]</a></p> <!-- TODO: replace -->
+      </article>
+
+      <article class="panel project" aria-labelledby="p4">
+        <h2 class="rule">[ 04 ]</h2>
+        <h3 id="p4"><span class="mk">■</span> packet-diary</h3> <!-- TODO: replace -->
+        <p>a week of captures from my own home network, annotated, plus a small wireshark dissector in lua.</p> <!-- TODO: replace -->
+        <p class="tags">[lua][wireshark][networking]</p> <!-- TODO: replace -->
+        <p class="links"><a class="btn" href="#">[ src » ]</a><a class="btn" href="#">[ writeup » ]</a></p> <!-- TODO: replace -->
+      </article>
+    </div>
+  </main>
+
+  <footer class="status">
+    <div class="in">
+      <span>pg 3/5 ─ projects <span class="cursor" aria-hidden="true">█</span></span>
+      <span class="right">
+        <span class="hints">1-5: jump   [:prev   ]:next</span>
+        <span><time id="clock">00:00:00</time> UTC</span>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

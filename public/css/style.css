@@ -1,0 +1,340 @@
+/* ==========================================================================
+   name. — tui portfolio template
+   one stylesheet, no frameworks, no transitions, no radius.
+   font: Px437 IBM VGA 9x16 — The Ultimate Oldschool PC Font Pack (VileR,
+   int10h.org), CC BY-SA 4.0. see /fonts/LICENSE.TXT
+   ========================================================================== */
+
+@font-face {
+  font-family: "Px437 IBM VGA 9x16";
+  src: url("../fonts/Px437_IBM_VGA_9x16.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Px437 IBM VGA 8x16";
+  src: url("../fonts/Px437_IBM_VGA_8x16.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --bg: #060606;
+  --panel: #0b0b0b;
+  --line: #262626;
+  --fg: #c6c6c6;
+  --dim: #6f6f6f;
+  --red: #e2231a;
+  --red-hi: #ff2b2b;
+  --font: "Px437 IBM VGA 9x16", "Perfect DOS VGA 437", "Px437 IBM VGA 8x16",
+    ui-monospace, Menlo, monospace;
+  --col: 960px;
+  --rule: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+}
+
+/* ---- reset ------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+h1, h2, h3, h4, b, strong, em, i, th, dt, dd, address, cite {
+  font: inherit;
+  font-weight: 400;
+  font-style: normal;
+}
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; }
+
+html {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  font-synthesis: none;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  text-rendering: optimizeSpeed;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line) var(--bg);
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 41px; /* fixed status bar */
+  color: var(--fg);
+  /* the only gradient on the site: a barely-there vignette */
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%) fixed,
+    var(--bg);
+}
+
+::selection { background: var(--fg); color: var(--bg); }
+
+/* ---- grain ------------------------------------------------------------- */
+#grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.5s steps(1, end) infinite;
+}
+@keyframes grain {
+  0%   { background-position: 0 0; }
+  17%  { background-position: -32px 48px; }
+  33%  { background-position: 64px -16px; }
+  50%  { background-position: -80px -64px; }
+  67%  { background-position: 32px 96px; }
+  83%  { background-position: -48px 16px; }
+  100% { background-position: 0 0; }
+}
+
+/* ---- utilities --------------------------------------------------------- */
+.dim { color: var(--dim); }
+.red { color: var(--red); }
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0 8px;
+  z-index: 10000;
+}
+.skip:focus { left: 0; background: var(--fg); color: var(--bg); outline: none; }
+
+a:focus-visible, button:focus-visible {
+  outline: none;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* ---- chrome: top bar --------------------------------------------------- */
+.wrap { max-width: var(--col); margin: 0 auto; padding: 0 20px; width: 100%; }
+
+.topbar { background: var(--panel); border-bottom: 1px solid var(--line); }
+.topbar .in {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { display: block; padding: 10px 0; }
+.logo .dot { color: var(--red-hi); }
+.topbar nav { margin-right: -8px; }
+.topbar ul { display: flex; flex-wrap: wrap; }
+.topbar nav a { display: block; padding: 10px 8px; }
+.topbar nav a:hover { color: var(--red); }
+.topbar nav a[aria-current="page"],
+.topbar nav a[aria-current="page"]:hover,
+.topbar nav a:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+}
+.logo:focus-visible .dot { color: var(--red); }
+
+/* ---- chrome: status bar ------------------------------------------------ */
+.status {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+.status .in {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  white-space: nowrap;
+}
+.status .right { display: flex; gap: 24px; }
+.status .hints { white-space: pre; }
+.cursor {
+  color: var(--fg);
+  animation: blink 1s steps(1, end) infinite;
+}
+@keyframes blink { 50% { visibility: hidden; } }
+
+/* ---- layout ------------------------------------------------------------ */
+main { flex: 1; padding-top: 20px; padding-bottom: 20px; }
+.cols, .grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.cols > .panel, .grid > .panel { margin-bottom: 0; }
+
+/* ---- panels + rules ---------------------------------------------------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.rule {
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.rule::before { content: "──"; }
+.rule::after  { content: var(--rule); }
+.panel p + p { margin-top: 20px; }
+.name { font-size: 32px; line-height: 40px; }
+
+/* ---- menu / list rows -------------------------------------------------- */
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 8px;
+}
+.row::before { content: "►"; color: transparent; flex: none; }
+.row .num { color: var(--dim); flex: none; }
+.row .desc {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--dim);
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+a.row:hover, a.row:focus-visible, li.row:hover, .row.is-sel {
+  background: var(--fg);
+  color: var(--bg);
+  outline: none;
+}
+a.row:hover::before, a.row:focus-visible::before, li.row:hover::before, .row.is-sel::before {
+  color: var(--red);
+}
+a.row:hover :is(.num, .desc), a.row:focus-visible :is(.num, .desc),
+li.row:hover :is(.num, .desc), .row.is-sel :is(.num, .desc) {
+  color: var(--bg);
+}
+.note { margin-top: 20px; color: var(--dim); }
+
+/* ---- spec sheet -------------------------------------------------------- */
+.spec { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
+.spec dt { color: var(--dim); }
+.spec dt::after { content: " :"; }
+
+/* ---- tables (htop-like) ------------------------------------------------ */
+.scroll { overflow-x: auto; }
+th, td { text-align: left; padding: 6px 8px; vertical-align: top; }
+thead th { color: var(--dim); border-bottom: 1px solid var(--line); }
+td.k::before { content: "►"; color: transparent; margin-right: 8px; }
+td.nw, th.nw { white-space: nowrap; }
+tbody tr:hover, tbody tr:focus-within { background: var(--fg); color: var(--bg); }
+tbody tr:hover td.k::before, tbody tr:focus-within td.k::before { color: var(--red); }
+tbody tr:hover .dim, tbody tr:focus-within .dim { color: var(--bg); }
+td a:focus-visible { background: transparent; color: var(--bg); }
+
+/* ---- projects ---------------------------------------------------------- */
+.project { display: flex; flex-direction: column; }
+.project h3 .mk { color: var(--dim); }
+.project:hover h3 .mk, .project:focus-within h3 .mk { color: var(--red); }
+.project .tags { color: var(--dim); margin-top: 20px; overflow-wrap: anywhere; }
+.project .links { margin-top: auto; padding-top: 20px; margin-left: -8px; }
+
+/* ---- buttons ----------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover, .btn:focus-visible, .btn.primary {
+  background: var(--fg);
+  color: var(--bg);
+  outline: none;
+}
+.btn.primary:hover, .btn.primary:focus-visible { background: var(--red); color: var(--bg); }
+
+/* ---- forms ------------------------------------------------------------- */
+.field {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.field label { color: var(--dim); padding-top: 6px; }
+input, textarea {
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  caret-color: var(--fg);
+  caret-shape: block;
+  resize: vertical;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--fg); }
+input::placeholder, textarea::placeholder { color: var(--dim); opacity: 1; }
+.actions { margin-left: -8px; }
+
+/* ---- 404 dialog -------------------------------------------------------- */
+main.center { display: grid; place-items: center; padding: 20px; }
+.dialog {
+  width: 100%;
+  max-width: 480px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 4px 4px 0 #000;
+}
+.dialog .title { background: var(--fg); color: var(--bg); padding: 0 8px; }
+.dialog .body { padding: 20px; }
+.dialog p + p { margin-top: 20px; }
+.dialog .actions { margin-top: 20px; }
+
+/* ---- responsive -------------------------------------------------------- */
+@media (min-width: 800px) {
+  .cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .topbar .in { display: block; }
+  .logo { padding-bottom: 0; }
+  .topbar nav { margin-left: -8px; margin-right: 0; }
+  main.wrap { padding-left: 0; padding-right: 0; }
+  main.wrap .panel { border-left: 0; border-right: 0; }
+  .status .hints { display: none; }
+  .field { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .field label { padding-top: 0; }
+  .row { flex-wrap: wrap; }
+  .row .desc { flex-basis: 100%; margin-left: 0; padding-left: 17px; text-align: left; }
+  main.center { padding: 20px 0; }
+  .dialog { max-width: none; box-shadow: none; border-left: 0; border-right: 0; }
+}
+
+/* ---- motion: grain, clock and one cursor only -------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #grain { animation: none; }
+  .cursor { animation: none; }
+}
